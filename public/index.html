@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<title>Muddy Marsh Pottery</title>
+<meta name="claude:search" content="Online shop for handmade, hand-carved wildlife mugs from Muddy Marsh Pottery. Browse the mugs, open one for details, add it to a cart and check out, or scratch a drawing into a black mug. Linocut look in black, white and cobalt blue. Pottery store, ceramics website.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Handmade mugs carved with moose, owls and bears by Marg Miranda Marsh. Buy online.">
+<meta property="og:title" content="Muddy Marsh Pottery">
+<meta property="og:description" content="Handmade mugs carved with moose, owls and bears.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Piazzolla:wght@800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#shop">Skip to the mugs</a>
+<header class="dark"><div class="wrap">
+  <a class="name" href="#top">Muddy Marsh Pottery</a>
+  <nav aria-label="Main"><a href="#shop">Mugs</a><a href="#about">About Marg</a><a href="#buying">Buying</a></nav>
+  <button id="cart-open">Cart (<span id="count">0</span>)</button>
+</div></header>
+
+<main id="top">
+<section class="dark">
+  <div class="wrap hero">
+    <div>
+      <h1>Moose, owls and bears, carved into clay</h1>
+      <p>Marg Miranda Marsh makes every mug by hand, then cuts the animal through a black surface to the pale clay beneath.</p>
+      <a class="button" href="#shop">See the mugs</a>
+    </div>
+    <div class="burst"><img src="images/moose.jpg" width="619" height="729" alt="Black and white mug with a moose standing in tall grass, a blue rim and a notched black handle"></div>
+  </div>
+  <div class="grass" aria-hidden="true"></div>
+</section>
+
+<section id="shop" class="wrap">
+  <h2>Mugs</h2>
+  <p id="note">Tap a mug for a closer look.</p>
+  <div id="filters" role="group" aria-label="Show"></div>
+  <ul id="grid"></ul>
+  <noscript><p>The shop needs JavaScript. You can also buy on Instagram, @muddymarshpottery.</p></noscript>
+</section>
+
+<section id="carve"><div class="wrap">
+  <div>
+    <h2>Carve one yourself</h2>
+    <p>This mug has its black coat on. Drag across it to scratch through to the clay, the way Marg does.</p>
+    <button id="recoat">Coat it again</button>
+  </div>
+  <canvas id="mugplay" width="920" height="860" role="img" aria-label="A black mug you can draw on by dragging"></canvas>
+</div></section>
+
+<section id="about" class="wrap about">
+  <div>
+    <h2>Drawn with a carving tool</h2>
+    <!-- Marg: change these words to your own. -->
+    <p>The animals aren't painted or printed. Marg coats each pot in black, then scratches the picture out of it one line at a time: every feather, whisker and blade of grass.</p>
+    <p>Because each one is carved freehand, no two mugs match. When a mug sells, that exact one is gone.</p>
+  </div>
+  <figure><img src="images/carved.jpg" width="618" height="551" loading="lazy" alt="Two carved mugs before firing, one with a cat's face and one with a shaggy animal among branches">
+  <figcaption>Carved mugs, still matte before the final glaze.</figcaption></figure>
+</section>
+
+<section id="buying" class="wrap"><div class="buy">
+  <div><h3>Buy here</h3><p>Pay by card through Square's secure checkout. You'll enter your shipping address there and get a receipt.</p></div>
+  <div><h3>Buy in person</h3><p>Marg's mugs have also gone to the Kitimat Museum. Contact the museum to see what's on the shelf.</p></div>
+  <div><h3>Ask Marg</h3><p>Questions about a mug or an order? Message <a href="https://www.instagram.com/muddymarshpottery/">@muddymarshpottery on Instagram</a>.</p></div>
+</div></section>
+</main>
+
+<div class="hide" aria-hidden="true"><svg id="owl" viewBox="0 0 220 230" aria-hidden="true"><path fill="#15120f" d="M14 230C6 130 18 60 26 8Q56 34 82 32Q110 26 138 32Q164 34 194 8C202 60 214 130 206 230Z"/><path d="M111 88L125 88M110 96L119 98M107 103L118 109M103 110L109 116M97 115L103 124M90 119L95 134M82 121L83 129M74 121L72 136M66 119L64 126M59 115L52 125M53 110L43 119M49 103L36 110M46 96L36 98M45 88L33 88M46 80L33 77M49 73L37 66M53 66L43 57M59 61L52 51M66 57L63 48M74 55L72 42M82 55L83 43M90 57L94 46M97 61L106 48M103 66L109 61M107 73L120 66M110 80L120 78M175 88L189 88M174 96L189 100M171 103L180 108M167 110L176 118M161 115L167 125M154 119L158 130M146 121L147 129M138 121L137 133M130 119L125 133M123 115L116 126M117 110L110 116M113 103L100 110M110 96L99 98M109 88L101 88M110 80L98 77M113 73L103 67M117 66L108 58M123 61L114 48M130 57L126 46M138 55L136 40M146 55L147 45M154 57L159 44M161 61L165 55M167 66L174 60M171 73L183 67M174 80L187 77M34 128q4 7 8 0M49 128q4 7 8 0M64 128q4 7 8 0M79 128q4 7 8 0M94 128q4 7 8 0M109 128q4 7 8 0M124 128q4 7 8 0M139 128q4 7 8 0M154 128q4 7 8 0M169 128q4 7 8 0M184 128q4 7 8 0M41 141q4 7 8 0M56 141q4 7 8 0M71 141q4 7 8 0M86 141q4 7 8 0M101 141q4 7 8 0M116 141q4 7 8 0M131 141q4 7 8 0M146 141q4 7 8 0M161 141q4 7 8 0M176 141q4 7 8 0M191 141q4 7 8 0M34 154q4 7 8 0M49 154q4 7 8 0M64 154q4 7 8 0M79 154q4 7 8 0M94 154q4 7 8 0M109 154q4 7 8 0M124 154q4 7 8 0M139 154q4 7 8 0M154 154q4 7 8 0M169 154q4 7 8 0M184 154q4 7 8 0M41 167q4 7 8 0M56 167q4 7 8 0M71 167q4 7 8 0M86 167q4 7 8 0M101 167q4 7 8 0M116 167q4 7 8 0M131 167q4 7 8 0M146 167q4 7 8 0M161 167q4 7 8 0M176 167q4 7 8 0M191 167q4 7 8 0M34 180q4 7 8 0M49 180q4 7 8 0M64 180q4 7 8 0M79 180q4 7 8 0M94 180q4 7 8 0M109 180q4 7 8 0M124 180q4 7 8 0M139 180q4 7 8 0M154 180q4 7 8 0M169 180q4 7 8 0M184 180q4 7 8 0M74 48l2 -7M83 47l1 -7M92 46l1 -7M101 45l0 -7M110 44l0 -7M119 45l-1 -7M128 46l-2 -7M137 47l-2 -7M146 48l-3 -7" fill="none" stroke="#f7f7f4" stroke-width="2.4" stroke-linecap="round"/><g class="eye"><circle cx="78" cy="88" r="28" fill="#f7f7f4"/><g class="pupil"><circle cx="78" cy="88" r="15" fill="#2a4bd0"/><circle cx="78" cy="88" r="9"/><circle cx="83" cy="83" r="3.5" fill="#f7f7f4"/></g></g><g class="eye"><circle cx="142" cy="88" r="28" fill="#f7f7f4"/><g class="pupil"><circle cx="142" cy="88" r="15" fill="#2a4bd0"/><circle cx="142" cy="88" r="9"/><circle cx="147" cy="83" r="3.5" fill="#f7f7f4"/></g></g><path fill="#f7f7f4" d="M110 92l10 13-10 21-10-21z"/></svg><div class="grass up"></div></div>
+<footer class="dark"><div class="wrap">
+  <span class="name">Muddy Marsh Pottery</span>
+  <a href="#shop">Mugs</a><a href="https://www.instagram.com/muddymarshpottery/">Instagram</a>
+</div></footer>
+
+<dialog id="mug" aria-labelledby="mug-name">
+  <div id="mug-photos" tabindex="0" aria-label="Photos"></div>
+  <div class="words">
+    <button class="close" data-close>Close</button>
+    <h2 id="mug-name"></h2>
+    <div id="mug-price"></div>
+    <p id="mug-text"></p>
+    <select id="mug-option" aria-label="Choose one"></select>
+    <button id="mug-add"></button>
+  </div>
+</dialog>
+
+<dialog id="cart" aria-labelledby="cart-title">
+  <div class="top"><h2 id="cart-title">Your cart</h2><button class="close" data-close>Close</button></div>
+  <ul id="lines"></ul>
+  <div class="pay">
+    <div class="total"><span>Subtotal</span><span id="subtotal"></span></div>
+    <small>Shipping and any tax are added at checkout.</small>
+    <div id="cart-error" role="alert"></div>
+    <button id="pay">Check out with Square</button>
+  </div>
+</dialog>
+<script src="shop.js"></script>
+<script src="play.js"></script>
+</body>
+</html>
