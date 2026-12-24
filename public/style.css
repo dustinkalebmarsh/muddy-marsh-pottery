@@ -106,7 +106,24 @@ select{font:inherit;min-height:48px;padding:8px 12px;border:1.5px solid var(--sl
 .eye{transform-box:fill-box;transform-origin:center;animation:blink 7s infinite}
 @keyframes blink{0%,95%,100%{transform:none}97.5%{transform:scaleY(.06)}}
 
+/* The marsh */
+#marsh{position:relative;overflow:hidden;padding-top:46px;isolation:isolate}
+#marsh .wrap{text-align:center}#marsh h2{font-size:clamp(38px,6vw,68px)}#marsh p{margin:10px auto 0;font-size:19px}
+#critters{display:flex;justify-content:center;gap:clamp(0px,2.5vw,40px);max-width:1200px;margin:26px auto 0;padding-inline:10px;height:clamp(200px,33vw,410px)}
+.critter{flex:0 1 270px;padding:0;background:none;border-radius:0;position:relative;height:100%}.critter:hover{background:none}
+.critter svg{position:absolute;left:50%;bottom:clamp(26px,5vw,62px);width:118%;height:auto;max-width:none;translate:-50% 0;transform:translateY(80%);transition:transform .75s cubic-bezier(.3,1.35,.5,1);z-index:1}
+.critter.up svg{transform:translateY(8%)}.critter.up:hover svg,.critter:focus-visible svg,.critter[aria-pressed=true] svg{transform:translateY(-2%)}
+.critter.hop svg{transform:translateY(-9%)!important}
+.critter span{position:absolute;z-index:3;left:50%;bottom:8px;translate:-50% 0;background:var(--rim);color:#fff;padding:9px 18px;border-radius:4px;white-space:nowrap}
+.critter:hover span{background:var(--rim-deep)}.critter[aria-pressed=true] span{background:var(--clay);color:var(--slip);box-shadow:inset 0 0 0 2px var(--slip)}
+#rustle{position:absolute;inset:auto -60px 0;z-index:2;pointer-events:none;transform-origin:50% 100%}
+#marsh:not([hidden])+#ground{display:none}
+.lid{transform-box:fill-box;transform-origin:center;animation:blink 6s infinite}.owl .lid{animation-delay:-2s}.bear .lid{animation-delay:-4s}.cat .lid{animation-delay:-3s}
+#picked{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-weight:600;font-size:20px}#picked[hidden]{display:none}
+#picked button{background:none;color:var(--slip);text-decoration:underline;padding:10px 0;min-height:44px}
+
 @media(max-width:760px){
+#critters{height:clamp(150px,46vw,240px);gap:0;padding-inline:14px}#marsh #rustle{height:84px}.critter svg{width:112%;bottom:34px}.critter span{padding:8px 11px;font-size:16px}
 #carve .wrap{grid-template-columns:minmax(0,1fr);gap:20px;padding-block:52px}
 #mugplay{max-width:300px}.burst{max-width:430px;justify-self:center}
 .hero,.about,#mug[open]{grid-template-columns:minmax(0,1fr)}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Muddy Marsh Pottery</title>
-<meta name="claude:search" content="Online shop for handmade, hand-carved wildlife mugs from Muddy Marsh Pottery. Browse the mugs, open one for details, add it to a cart and check out, or scratch a drawing into a black mug. Linocut look in black, white and cobalt blue. Pottery store, ceramics website.">
+<meta name="claude:search" content="Online shop for handmade, hand-carved wildlife mugs from Muddy Marsh Pottery. Browse the mugs, open one for details, add it to a cart and check out, tap animals hiding in the marsh grass to see their mugs, or scratch a drawing into a black mug. Linocut look in black, white and cobalt blue. Pottery store, ceramics website.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Handmade mugs carved with moose, owls and bears by Marg Miranda Marsh. Buy online.">
 <meta property="og:title" content="Muddy Marsh Pottery">
@@ -30,12 +30,18 @@
     </div>
     <div class="burst"><img src="images/moose.jpg" width="619" height="729" alt="Black and white mug with a moose standing in tall grass, a blue rim and a notched black handle"></div>
   </div>
-  <div class="grass" aria-hidden="true"></div>
+  <div id="marsh">
+    <div class="wrap"><h2>Who’s in the marsh?</h2><p>Tap an animal to see its mugs.</p></div>
+    <div id="critters"></div>
+    <div id="rustle" class="grass" aria-hidden="true"></div>
+  </div>
+  <div id="ground" class="grass" aria-hidden="true"></div>
 </section>
 
 <section id="shop" class="wrap">
   <h2>Mugs</h2>
   <p id="note">Tap a mug for a closer look.</p>
+  <p id="picked" role="status" hidden><span></span> <button>Show every mug</button></p>
   <div id="filters" role="group" aria-label="Show"></div>
   <ul id="grid"></ul>
   <noscript><p>The shop needs JavaScript. You can also buy on Instagram, @muddymarshpottery.</p></noscript>
@@ -96,6 +102,8 @@
     <button id="pay">Check out with Square</button>
   </div>
 </dialog>
+<script src="animals.js"></script>
+<script src="marsh.js"></script>
 <script src="shop.js"></script>
 <script src="play.js"></script>
 </body>

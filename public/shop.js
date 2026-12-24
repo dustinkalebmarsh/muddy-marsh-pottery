@@ -10,7 +10,7 @@ const SAMPLES = [
   ["bear", "Bear mug", "A bear's face carved right around the front of the mug. Blue inside.", 0],
 ].map(([id, name, description, stock]) => ({ id, name, description, category: "", photos: [`images/${id}.jpg`], options: [{ id: `s-${id}`, name: "", price: 6500, currency: "CAD", stock }] }));
 
-let mugs = [], sample = false, filter = "", current = null;
+let mugs = [], sample = false, filter = "", animal = null, current = null;
 let cart = {};
 try { cart = JSON.parse(localStorage.getItem("mm-cart")) || {}; } catch {}
 const save = () => { try { localStorage.setItem("mm-cart", JSON.stringify(cart)); } catch {} };
@@ -28,6 +28,14 @@ function add(o) {
   save(); $("mug").close(); drawCart(); $("cart").showModal();
 }
 
+function pick(a) {
+  animal = a; filter = "";
+  $("picked").hidden = !a; if (a) $("picked").firstElementChild.textContent = `${a.name} from the marsh.`;
+  drawGrid();
+}
+addEventListener("pick-animal", (e) => { pick(e.detail); $("shop").scrollIntoView(); });
+$("picked").querySelector("button").onclick = () => { pick(null); dispatchEvent(new Event("pick-clear")); };
+
 function drawGrid() {
   const kinds = [...new Set(mugs.map((m) => m.category).filter(Boolean))];
   $("filters").replaceChildren(...(kinds.length > 1 ? ["", ...kinds] : []).map((k) => {
@@ -35,7 +43,7 @@ function drawGrid() {
     b.setAttribute("aria-pressed", k === filter);
     return b;
   }));
-  $("grid").replaceChildren(...mugs.filter((m) => !filter || m.category === filter).map((m) => {
+  $("grid").replaceChildren(...mugs.filter((m) => (!filter || m.category === filter) && (!animal || animal.test(m))).map((m) => {
     const gone = isGone(m), single = m.options.length === 1;
     const photo = el("button", { className: "photo", onclick: () => openMug(m) }, el("img", { src: m.photos[0], alt: m.name, loading: "lazy" }));
     return el("li", { className: gone ? "gone" : "" }, photo, el("h3", { textContent: m.name }),
@@ -135,6 +143,7 @@ async function start() {
   if (sample) { mugs = SAMPLES; $("note").after(el("p", { className: "sample", textContent: "Sample shop: names, prices and stock are made up until Square is connected." })); }
   else if (!mugs.length) $("note").textContent = "Everything has sold. Follow @muddymarshpottery on Instagram to see when the next mugs are ready.";
   tidyCart(); drawGrid(); drawCart();
+  dispatchEvent(new CustomEvent("mugs-ready", { detail: mugs }));
   const linked = mugs.find((m) => location.hash === `#mug-${m.id}`);
   if (linked) openMug(linked);
 }

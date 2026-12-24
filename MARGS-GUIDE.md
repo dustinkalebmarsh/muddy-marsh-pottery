@@ -12,6 +12,11 @@ the website.
 
 No photo or no price means it won't show on the website.
 
+**Put the animal in the name**, such as "Owl mug" or "Moose in the reeds". Then
+that animal pops up in the marsh on the website, and tapping it shows your mugs
+with it. It knows owls, moose, bears and cats so far. An animal you have no
+mugs for stays hidden.
+
 ## When a mug sells online
 Square takes it out of stock and the order appears in Square with the buyer's
 address. Pack it, ship it, then mark the order as shipped.
